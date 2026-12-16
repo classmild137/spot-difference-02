@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Brass Menagerie — a spot-the-difference hunt</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <header id="hud">
+    <div class="brand">
+      <h1>The Brass Menagerie</h1>
+      <p id="room-line">Six rooms · two pictures each · one of them is lying</p>
+    </div>
+    <div class="meters">
+      <div class="meter" id="meter-left">
+        <span class="meter-num" id="left-num">7</span>
+        <span class="meter-label">lies left</span>
+      </div>
+      <div class="meter">
+        <span class="meter-num" id="time-num">3:00</span>
+        <span class="meter-label">on the clock</span>
+      </div>
+      <div class="meter">
+        <span class="meter-num" id="score-num">0</span>
+        <span class="meter-label">score</span>
+      </div>
+      <div class="meter">
+        <span class="meter-num" id="streak-num">×1</span>
+        <span class="meter-label">streak</span>
+      </div>
+    </div>
+  </header>
+
+  <div id="pips" aria-label="progress"></div>
+
+  <section id="stage">
+    <figure class="frame">
+      <figcaption><span class="tag">The Original</span></figcaption>
+      <div class="canvas-wrap">
+        <canvas id="panel-a" width="600" height="450"></canvas>
+        <canvas id="marks-a" width="600" height="450"></canvas>
+      </div>
+    </figure>
+    <div id="versus" aria-hidden="true">≠</div>
+    <figure class="frame">
+      <figcaption><span class="tag tag-lie">The Forgery</span></figcaption>
+      <div class="canvas-wrap">
+        <canvas id="panel-b" width="600" height="450"></canvas>
+        <canvas id="marks-b" width="600" height="450"></canvas>
+      </div>
+    </figure>
+    <div id="lens" hidden></div>
+  </section>
+
+  <p id="message" role="status">Click a difference in either picture. Wrong clicks cost 5 seconds.</p>
+
+  <nav id="controls">
+    <button id="btn-hint" type="button">Hint <span id="hint-count">(3)</span> <kbd>H</kbd></button>
+    <button id="btn-lens" type="button">Magnifier <kbd>M</kbd></button>
+    <button id="btn-pause" type="button">Pause <kbd>P</kbd></button>
+    <button id="btn-restart" type="button">Restart room</button>
+    <button id="btn-rooms" type="button">All rooms</button>
+    <button id="btn-sound" type="button">Sound on</button>
+    <label class="clock-pick">Clock
+      <select id="clock">
+        <option value="0">Relaxed · no clock</option>
+        <option value="180" selected>Curator · 3:00</option>
+        <option value="90">Blitz · 1:30</option>
+      </select>
+    </label>
+  </nav>
+
+  <footer id="help">
+    Mouse: click either picture · <kbd>←↑↓→</kbd> move the brass ring, <kbd>Enter</kbd> to accuse ·
+    <kbd>H</kbd> hint · <kbd>M</kbd> magnifier · <kbd>P</kbd> pause · <kbd>1–6</kbd> jump to a room
+  </footer>
+
+  <div id="overlay" hidden>
+    <div id="overlay-card">
+      <h2 id="overlay-title">The Brass Menagerie</h2>
+      <p id="overlay-text"></p>
+      <div id="room-grid"></div>
+      <div id="overlay-actions"></div>
+    </div>
+  </div>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
